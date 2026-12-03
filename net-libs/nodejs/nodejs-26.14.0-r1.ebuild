@@ -23,11 +23,11 @@ if [[ ${PV} == *9999 ]]; then
 else
 	SRC_URI="https://nodejs.org/dist/v${PV}/node-v${PV}.tar.xz"
 	SLOT="0/$(ver_cut 1)"
-	KEYWORDS="amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86 ~x64-macos"
+	KEYWORDS="~amd64 ~arm ~arm64 ~loong ~ppc64 ~riscv ~x86 ~x64-macos"
 	S="${WORKDIR}/node-v${PV}"
 fi
 
-IUSE="cpu_flags_x86_sse2 debug doc +icu +inspector lto +npm pax-kernel +snapshot +ssl system-icu +system-ssl test temporal"
+IUSE="cpu_flags_x86_sse2 debug doc +icu +inspector lto +npm pax-kernel quic +snapshot +ssl system-icu +system-ssl test temporal"
 REQUIRED_USE="inspector? ( icu ssl )
 	npm? ( ssl )
 	system-icu? ( icu )
@@ -42,15 +42,15 @@ COMMON_DEPEND=">=app-arch/brotli-1.2.1:=
 	>=dev-cpp/ada-4.0.0:=
 	>=dev-cpp/simdutf-9.2.1-r1:=[atomic-base64(+)]
 	>=dev-libs/libuv-1.52.1:=
-	>=dev-libs/simdjson-5.0.3:=
+	>=dev-libs/simdjson-5.1.1:=
 	>=net-dns/c-ares-1.34.9:=
-	>=net-libs/nghttp2-1.70.0:=
-	>=net-libs/nghttp3-1.18.0:=
+	>=net-libs/nghttp2-1.71.0:=
+	>=net-libs/nghttp3-1.19.0:=
 	virtual/zlib:=
 	system-icu? ( >=dev-libs/icu-78:= )
 	ssl? (
 		system-ssl? (
-			>=net-libs/ngtcp2-1.25.0:=
+			>=net-libs/ngtcp2-1.26.0:=
 			>=dev-libs/openssl-3.5.9:0=
 		)
 		!system-ssl? ( >=net-libs/ngtcp2-1.25.0:=[-gnutls] )
@@ -84,7 +84,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-26.12.0-v8-climits.patch
 	"${FILESDIR}"/${PN}-26.11.1-add-missing-funcational-inc.patch
 	"${FILESDIR}"/${PN}-26.10.0-x86-SSE2-fix.patch
-	"${FILESDIR}"/${PN}-26.10.0-simdutf-use-system-header.patch
+	"${FILESDIR}"/${P}-simdutf-use-system-header.patch
 	"${FILESDIR}"/${PN}-26.11.1-include-EACCES-in-mkdir-test.patch
 )
 
@@ -199,6 +199,8 @@ src_configure() {
 
 	# https://bugs.gentoo.org/985006
 	use ppc64 && myconf+=( --without-lief )
+
+	use quic && myconf+=( --experimental-quic )
 
 	local myarch=""
 	case "${ARCH}:${ABI}" in
