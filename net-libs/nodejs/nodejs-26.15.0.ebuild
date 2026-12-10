@@ -32,7 +32,7 @@ REQUIRED_USE="inspector? ( icu ssl )
 	npm? ( ssl )
 	system-icu? ( icu )
 	system-ssl? ( ssl )
-	temporal? ( icu !system-icu )
+	temporal? ( icu )
 	x86? ( cpu_flags_x86_sse2 )"
 
 RESTRICT="!test? ( test )"
