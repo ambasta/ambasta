@@ -32,7 +32,7 @@ REQUIRED_USE="inspector? ( icu ssl )
 	npm? ( ssl )
 	system-icu? ( icu )
 	system-ssl? ( ssl )
-	temporal? ( icu )
+	temporal? ( icu !system-icu )
 	x86? ( cpu_flags_x86_sse2 )"
 
 RESTRICT="!test? ( test )"
@@ -84,7 +84,7 @@ PATCHES=(
 	"${FILESDIR}"/${PN}-26.12.0-v8-climits.patch
 	"${FILESDIR}"/${PN}-26.11.1-add-missing-funcational-inc.patch
 	"${FILESDIR}"/${PN}-26.10.0-x86-SSE2-fix.patch
-	"${FILESDIR}"/${P}-simdutf-use-system-header.patch
+	"${FILESDIR}"/${PN}-26.14.0-simdutf-use-system-header.patch
 	"${FILESDIR}"/${PN}-26.11.1-include-EACCES-in-mkdir-test.patch
 )
 
